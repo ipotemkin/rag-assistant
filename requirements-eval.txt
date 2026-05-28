@@ -1,0 +1,14 @@
+# Оценка через RAGAS (evaluate_ragas.py)
+# Установка: pip install -r requirements.txt -r requirements-eval.txt
+#
+# ragas импортирует ChatVertexAI из langchain_community;
+# в langchain-community>=0.4 этот модуль удалён — нужен стек 0.2.x.
+
+-r requirements.txt
+
+ragas>=0.2.14,<0.3.0
+datasets>=2.14.0
+langchain==0.2.17
+langchain-core==0.2.43
+langchain-community==0.2.19
+langchain-openai==0.1.25

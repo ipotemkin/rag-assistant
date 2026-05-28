@@ -60,6 +60,12 @@ source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
+Для оценки через RAGAS (отдельный набор зависимостей):
+
+```bash
+pip install -r requirements-eval.txt
+```
+
 Только ассистент без RAGAS (легче и быстрее):
 
 ```bash
@@ -212,9 +218,11 @@ python rag_cache.py
 
 ### 7. Оценка качества через RAGAS
 
-Установите полный `requirements.txt` (включая `ragas`).
+Установите зависимости для оценки:
 
 ```bash
+pip install -r requirements-eval.txt
+cd src
 python evaluate_ragas.py
 ```
 
@@ -282,9 +290,13 @@ python app.py
 Убедитесь, что коллекция не пуста (`stats` в `app.py`), документы
 релевантны вопросу, на ProxyAPI достаточно средств.
 
+**`No module named 'langchain_community.chat_models.vertexai'`**  
+Установите стек из `requirements-eval.txt`, а не только `ragas` последней
+версии: в `langchain-community>=0.4` модуль Vertex AI перенесён, а RAGAS
+пока импортирует старый путь.
+
 **Ошибки RAGAS**  
-Установите `ragas>=0.2.0`, проверьте те же переменные `.env`; оценка
-требует больше зависимостей и времени, чем обычный диалог.
+Проверьте `.env` и баланс ProxyAPI; оценка требует больше времени, чем диалог.
 
 ## Ссылки
 
