@@ -1,0 +1,55 @@
+# Секреты
+.env
+.env.local
+.env.*.local
+
+# Виртуальное окружение
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.eggs/
+dist/
+build/
+*.egg
+
+# Тесты и линтеры
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# IDE и редакторы
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Данные проекта (структура каталогов — в db/.gitignore, cache/.gitignore)
+db/*
+!db/.gitignore
+cache/*
+!cache/.gitignore
+
+# SQLite и старые пути
+*.db
+chroma_db/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Логи
+*.log
